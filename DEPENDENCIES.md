@@ -9,3 +9,12 @@
 | Git | Инструмент подготовки исходников. GPL-2.0, не требуется для работы клиента, не включён в поставку |
 
 Сборки .NET перечислены в Build.ps1. Пакетов NuGet, внешних библиотек из сети, встроенного WireGuard или AmneziaWG нет. Графика генерируется кодом проекта. Перед публикацией подтвердите права на фирменные материалы, исходники и лицензию.
+
+## WebSetup
+
+С вашего согласия WebSetup загружает только недостающие компоненты с официальных сайтов по HTTPS. Установщик проверяет подписи через WinVerifyTrust, для .NET проверяет имя издателя Microsoft Corporation, для WireGuard дополнительно сверяет SHA-256. Сами компоненты не включены в выпуск.
+
+- [Адрес .NET Framework 4.8 в манифесте Microsoft](https://github.com/microsoft/dotnet-framework-docker/blob/main/manifest.versions.json)
+- [Установщики WireGuard](https://download.wireguard.com/windows-client/) и [контрольная сумма WireGuard 1.1.1 x64 в WinGet](https://github.com/microsoft/winget-pkgs/blob/master/manifests/w/WireGuard/WireGuard/1.1.1/WireGuard.WireGuard.installer.yaml)
+
+Реальная установка компонентов и UAC не проверялись. При недоступности конкретного пакета установите компоненты вручную из официальных источников и снова запустите WebSetup.
