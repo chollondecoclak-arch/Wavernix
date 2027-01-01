@@ -1,0 +1,644 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="1095" Height="701" MinWidth="600" MinHeight="300" ResizeMode="CanResize" Title="Wavernix"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource Page}" Foreground="{DynamicResource Ink}"
+        TextOptions.TextFormattingMode="Display" FontFamily="Segoe UI" FontSize="16" SnapsToDevicePixels="True" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource Blue}"/>
+            <Setter Property="Background" Value="{DynamicResource Tint}"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="MinHeight" Value="45"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".85"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".64"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Surface" Property="Background" Value="{DynamicResource Line}"/>
+                                <Setter TargetName="Surface" Property="TextElement.Foreground" Value="{DynamicResource Ink}"/>
+                                <Setter TargetName="Surface" Property="Opacity" Value="1"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource Panel}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="LineHeight" Value="20"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource Page}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource Ink}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="IsUndoEnabled" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Name="Field" CornerRadius="9" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Background="{TemplateBinding Background}">
+                            <ScrollViewer Name="PART_ContentHost" Focusable="False" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Field" Property="BorderBrush" Value="{DynamicResource Blue}"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Nav" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border Name="Bg" Background="Transparent" CornerRadius="10" Padding="13,0">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource Blue}"/></Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource Tint}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Blue}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SkinTile" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Name="Tile" CornerRadius="10" Background="{TemplateBinding Background}" BorderThickness="2" BorderBrush="{TemplateBinding BorderBrush}">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Image Width="28" Height="28" Source="{Binding Tag,RelativeSource={RelativeSource TemplatedParent}}" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="{TemplateBinding Content}" Margin="0,4,0,0" FontWeight="SemiBold" HorizontalAlignment="Center" FontSize="14"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="Opacity" Value=".80"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="PasswordBox">
+            <Setter Property="Background" Value="{DynamicResource Panel}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource Ink}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+            <Setter Property="MaxLength" Value="44"/>
+            <Setter Property="Padding" Value="8,5"/>
+        </Style>
+        <Style x:Key="Heading" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="FontSize" Value="23"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="ChromeButton" TargetType="Button">
+            <Setter Property="Width" Value="48"/>
+            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Name="Surface" Background="Transparent">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface" Property="Background" Value="{DynamicResource Tint}"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions><Condition Property="IsMouseOver" Value="True"/><Condition Property="Tag" Value="Close"/></MultiTrigger.Conditions>
+                                <Setter TargetName="Surface" Property="Background" Value="#BC2841"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Step" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="LineHeight" Value="20"/>
+        </Style>
+        <Style x:Key="LineIcon" TargetType="Path">
+            <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
+            <Setter Property="StrokeThickness" Value="1.7"/>
+            <Setter Property="StrokeStartLineCap" Value="Round"/>
+            <Setter Property="StrokeEndLineCap" Value="Round"/>
+            <Setter Property="StrokeLineJoin" Value="Round"/>
+        </Style>
+        <LinearGradientBrush x:Key="EdgeFade" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="Transparent" Offset="0"/>
+            <GradientStop Color="Black" Offset=".12"/>
+            <GradientStop Color="Black" Offset=".88"/>
+            <GradientStop Color="Transparent" Offset="1"/>
+        </LinearGradientBrush>
+        <PathGeometry x:Key="SnowCrystal" Figures="M10 0V20M7 2L10 5 13 2M7 18L10 15 13 18M1 5L19 15M2 9L5 7 5 3M15 17V13L18 11M1 15L19 5M2 11L5 13 5 17M15 3V7L18 9"/>
+        <Style x:Key="WinterAccent" TargetType="Control">
+            <Setter Property="IsHitTestVisible" Value="False"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="Margin" Value="12,2,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Control">
+                        <Canvas Width="36" Height="21">
+                            <Path Data="{StaticResource SnowCrystal}" Stroke="{DynamicResource Blue}" Opacity=".82"
+                                  StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                            <Path Fill="#E4AA63" Data="M29 0 Q30 5 34 5 Q30 6 29 10 Q28 6 24 5 Q28 5 29 0Z"/>
+                            <Ellipse Fill="{DynamicResource Blue}" Canvas.Left="23" Canvas.Top="14" Width="3" Height="3" Opacity=".55"/>
+                        </Canvas>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <ControlTemplate x:Key="PineScene" TargetType="Control">
+                        <Canvas Width="164" Height="82">
+                            <Path Fill="{DynamicResource Blue}" Opacity=".10" Data="M2 63 Q26 50 71 65 Q120 79 162 56 Q135 81 83 80 Q29 80 2 63Z"/>
+                            <Path Fill="{DynamicResource Muted}" Opacity=".18" Data="M31 63L42 47H37L48 31L59 47H54L65 63Z M117 63L126 50H122L131 35L141 50H137L146 63Z"/>
+                            <Path Stroke="{DynamicResource Muted}" Opacity=".60" StrokeThickness="1.2" Data="M2 63Q27 51 71 65T162 56 M89 69Q110 56 135 61"/>
+                            <Path Fill="{DynamicResource Blue}" Opacity=".26" Data="M58 67L71 49H64L77 32H71L84 13L97 32H91L104 49H97L110 67Q85 72 58 67Z"/>
+                            <Path Stroke="{DynamicResource Blue}" StrokeThickness="1.5" StrokeLineJoin="Round" Opacity=".82"
+                                  Data="M84 13L71 32Q84 35 97 32Z M77 33L64 49Q84 53 104 49L91 33 M71 50L58 67Q84 72 110 67L97 50"/>
+                            <Path Fill="#EBB570" Data="M84 0L86 5L92 6L87 10L89 16L84 13L79 16L81 10L76 6L82 5Z"/>
+                            <Path Stroke="#EBB570" StrokeThickness="3.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  Data="M83 26h.1 M76 43h.1 M91 39h.1 M69 61h.1 M84 58h.1 M98 63h.1"/>
+                            <Path Fill="{DynamicResource Blue}" Opacity=".76" Data="M22 30Q23 36 28 37Q23 38 22 44Q21 38 16 37Q21 36 22 30Z M117 11Q118 18 123 19Q118 20 117 26Q116 20 111 19Q116 18 117 11Z"/>
+                            <Path Stroke="{DynamicResource Muted}" Opacity=".8" StrokeThickness="2.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  Data="M9 49h.1 M34 20h.1 M55 11h.1 M61 29h.1 M105 32h.1 M138 23h.1 M151 43h.1"/>
+                        </Canvas>
+        </ControlTemplate>
+    </Window.Resources>
+
+
+
+    <Grid Name="Root" Background="{DynamicResource Page}">
+        <Grid Name="Surface">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="203"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Name="Sidebar" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
+                <Grid Margin="13,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="80"/><RowDefinition Height="*"/><RowDefinition Height="73"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="6,0,0,0">
+                        <Image Width="36" Height="36" Name="Mark" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock Name="Brand" AutomationProperties.Name="Wavernix" Margin="9,0,0,1" FontSize="21" VerticalAlignment="Center" FontWeight="Bold"><Run Text="Waver"/><Run Name="BrandAccent" Foreground="{DynamicResource Blue}">nix</Run></TextBlock>
+                    </StackPanel>
+                    <UniformGrid Grid.Row="1" Name="Navigation" Rows="4" Columns="1" Height="205" Margin="0,10,0,0" VerticalAlignment="Top">
+                        <RadioButton Name="HomeTab" Style="{StaticResource Nav}" Margin="0,3" AutomationProperties.Name="{DynamicResource LMain0}" IsChecked="True">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="20" Height="20">
+                                    <Path Data="M10 1V10 M5 4 A9 9 0 1 0 15 4" Style="{StaticResource LineIcon}"/>
+                                </Viewbox>
+                                <TextBlock Text="{DynamicResource LMain0}" Margin="13,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Name="ProfileTab" Style="{StaticResource Nav}" Margin="0,3" AutomationProperties.Name="{DynamicResource LMain1}">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="20" Height="20">
+                                    <Path Data="M10 2A4 4 0 1 1 9.99 2 M2 20C2 10 18 10 18 20" Style="{StaticResource LineIcon}"/>
+                                </Viewbox>
+                                <TextBlock Text="{DynamicResource LMain1}" Margin="13,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Name="EditorTab" Style="{StaticResource Nav}" Margin="0,3" AutomationProperties.Name="{DynamicResource LMain2}">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="20" Height="20">
+                                    <Path Data="M4 1H13L18 6V20H4Z M13 1V6H18 M8 11H14 M8 15H12" Style="{StaticResource LineIcon}"/>
+                                </Viewbox>
+                                <TextBlock Text="{DynamicResource LMain2}" Margin="13,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton Name="SettingsTab" Style="{StaticResource Nav}" Margin="0,3" AutomationProperties.Name="{DynamicResource LMain3}">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="20" Height="20">
+                                    <Path Data="M2 5H8 M14 5H20 M8 5 A3 3 0 1 0 14 5 A3 3 0 1 0 8 5 M2 16H5 M11 16H20 M5 16 A3 3 0 1 0 11 16 A3 3 0 1 0 5 16" Style="{StaticResource LineIcon}"/>
+                                </Viewbox>
+                                <TextBlock Text="{DynamicResource LMain3}" Margin="13,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                    </UniformGrid>
+                    <!-- Reserve the full navigation height before fitting the winter landscape. -->
+                    <Viewbox Name="WinterPines" Grid.Row="1" IsHitTestVisible="False" Focusable="False"
+                             Margin="6,221,6,9" MaxHeight="86" Stretch="Uniform" VerticalAlignment="Bottom" Visibility="Collapsed">
+                        <Control Width="164" Height="82" Template="{StaticResource PineScene}" Focusable="False"/>
+                    </Viewbox>
+                    <Border Grid.Row="2" Margin="8,0" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+                        <StackPanel VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M8 1L15 4V8Q15 13 8 17Q1 13 1 8V4Z M5 8L7 10L11 6" StrokeThickness="1.35" Stroke="{DynamicResource Muted}" StrokeLineJoin="Round"/>
+                                <TextBlock Name="ProductLabel" Text="Wavernix VPN" Margin="9,0,0,0" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Muted}"/>
+                            </StackPanel>
+                            <TextBlock Name="AppVersion" FontSize="14" Margin="0,4,0,0" Foreground="{DynamicResource Muted}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+            <Grid Grid.Column="1" Name="Viewport" ClipToBounds="True">
+                    <Grid Name="Sky" IsHitTestVisible="False" OpacityMask="{StaticResource EdgeFade}" VerticalAlignment="Top" Height="{Binding ActualHeight, ElementName=Viewport}" MaxWidth="804" MaxHeight="720">
+                        <Border Name="GlobeArea" Opacity=".92" IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality">
+                            <Border.OpacityMask>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="Black" Offset=".32"/>
+                                    <GradientStop Color="#35000000" Offset=".53"/>
+                                    <GradientStop Color="Transparent" Offset=".65"/>
+                                </LinearGradientBrush>
+                            </Border.OpacityMask>
+                        </Border>
+                    </Grid>
+                <Border Name="Links" ClipToBounds="True" IsHitTestVisible="False" Visibility="Collapsed"/>
+                <Grid Name="Snow" ClipToBounds="True" IsHitTestVisible="False" Visibility="Collapsed" SnapsToDevicePixels="False"/>
+                <Grid Name="Home">
+
+                    <Grid MaxWidth="804">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Name="HolidayLayer" Grid.RowSpan="2" Visibility="Collapsed" IsHitTestVisible="False"
+                              ClipToBounds="True" RenderOptions.BitmapScalingMode="HighQuality">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="2*" MinWidth="312"/><ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <Image Name="Snowfall" Grid.ColumnSpan="3" Grid.RowSpan="2" VerticalAlignment="Top" Stretch="Uniform"/>
+                            <Image Name="WinterLeft" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Left" Stretch="Uniform" OpacityMask="{StaticResource EdgeFade}"/>
+                            <Image Name="WinterRight" Grid.Row="1" Grid.Column="2" VerticalAlignment="Bottom" HorizontalAlignment="Right" Stretch="Uniform" OpacityMask="{StaticResource EdgeFade}"/>
+                        </Grid>
+                        <Viewbox Name="PowerScale" Margin="0,39,0,5" Stretch="Uniform" MaxHeight="205">
+                            <Button Name="Power" Width="170" Height="170" Background="Transparent" AutomationProperties.Name="{DynamicResource LMain4}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Grid Name="GlowButton">
+                                            <Ellipse Stroke="{DynamicResource Blue}" StrokeThickness="1" Opacity=".26" Fill="{DynamicResource Panel}"/>
+                                            <Ellipse Margin="9" Stroke="{DynamicResource Blue}" StrokeThickness="1" Opacity=".36" Fill="{DynamicResource Tint}"/>
+                                            <Ellipse Name="Ring" Margin="18" Stroke="{DynamicResource Blue}" StrokeThickness="2" Fill="{DynamicResource Panel}">
+                                                <Ellipse.Effect><DropShadowEffect BlurRadius="17" ShadowDepth="0" Color="{DynamicResource Halo}" Opacity=".28"/></Ellipse.Effect>
+                                            </Ellipse>
+                                            <Ellipse Margin="25" Fill="{TemplateBinding Background}"/>
+                                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Ring" Property="StrokeThickness" Value="4"/></Trigger>
+                                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="GlowButton" Property="Opacity" Value=".72"/></Trigger>
+                                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="GlowButton" Property="Opacity" Value=".70"/></Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                <Path Name="PowerMark" Stroke="#20463D" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M23 1V21 M12 7 A20 20 0 1 0 34 7" VerticalAlignment="Center" Margin="0,0,0,2"/>
+                            </Button>
+                        </Viewbox>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="2*" MinWidth="312"/><ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="1" Name="StatePanel" Margin="0,0,0,19">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Ellipse Name="StateDot" Width="9" Height="9" Margin="0,5,10,0"/>
+                                <TextBlock Name="StateTitle" FontSize="25" FontWeight="SemiBold"/>
+                            </StackPanel>
+                                <TextBlock Name="StateDetail" TextAlignment="Center" TextWrapping="Wrap" Margin="6,4,6,0" FontSize="16" Foreground="{DynamicResource Muted}"/>
+                            </StackPanel>
+                        </Grid>
+                        <Border Name="ProfileCard" Grid.Row="2" MaxWidth="650" Margin="23,0" Style="{StaticResource Card}" Padding="15,13" MinHeight="98">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,13,0">
+                                    <TextBlock Name="ProfileLabel" FontWeight="SemiBold" FontSize="18" Margin="0,0,0,4"/>
+                                    <TextBlock Name="EmptyText" Style="{StaticResource Hint}"/>
+                                    <StackPanel Name="Loaded" Visibility="Collapsed">
+                                        <ComboBox Name="Profiles" Margin="0" Height="41" Padding="10,5" FontSize="16" AutomationProperties.Name="{DynamicResource LMain5}">
+                                        <ComboBox.Template>
+                                            <ControlTemplate TargetType="ComboBox">
+                                                <Grid>
+                                                    <ToggleButton IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Focusable="False">
+                                                        <ToggleButton.Template>
+                                                            <ControlTemplate TargetType="ToggleButton">
+                                                                <Border Background="{DynamicResource Page}" CornerRadius="9" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+                                                                    <Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0" Data="M0,0 L5,5 10,0" Stroke="{DynamicResource Blue}" StrokeThickness="2"/>
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </ToggleButton.Template>
+                                                    </ToggleButton>
+                                                    <TextBlock Margin="13,0,35,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                                                      TextTrimming="CharacterEllipsis" Text="{Binding SelectionBoxItem, RelativeSource={RelativeSource TemplatedParent}}" Foreground="{DynamicResource Ink}"/>
+                                                    <Popup Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True">
+                                                        <Border Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Tint}" BorderThickness="1" CornerRadius="10"
+                                                                MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                                                            <ScrollViewer MaxHeight="275"><ItemsPresenter/></ScrollViewer>
+                                                        </Border>
+                                                    </Popup>
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </ComboBox.Template>
+                                        <ComboBox.ItemContainerStyle>
+                                            <Style TargetType="ComboBoxItem">
+                                                <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ComboBoxItem">
+                                                            <Border Name="Row" Background="Transparent" Padding="15,10">
+                                                                <TextBlock Text="{Binding}" TextWrapping="Wrap" MaxWidth="375"/>
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsHighlighted" Value="True">
+                                                                    <Setter TargetName="Row" Property="Background" Value="{DynamicResource Tint}"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ComboBox.ItemContainerStyle>
+                                    </ComboBox>
+                                        <TextBlock Name="Endpoint" Style="{StaticResource Hint}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="3,5,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <Button Grid.Column="1" Name="ImportHome" Width="43" Padding="0" Margin="0,0,10,0" Height="45" ToolTip="{DynamicResource LMain6}" AutomationProperties.Name="{DynamicResource LMain6}">
+                                    <Path Stroke="{DynamicResource Blue}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M0 6H12 M6 0V12"/>
+                                </Button>
+                                <Button Grid.Column="2" Name="Action" Height="45" HorizontalContentAlignment="Stretch" Padding="15,0" MinWidth="158">
+                                    <TextBlock Name="PowerLabel" TextAlignment="Center" Text="{DynamicResource LMain7}"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+                        <Grid Grid.Row="3" Margin="23,0" MaxWidth="650">
+                        <DockPanel Name="Footer" Margin="4,6,0,11" MinHeight="45">
+                            <Viewbox Name="HomeTree" DockPanel.Dock="Left" Width="48" Height="44" Stretch="Uniform"
+                                     Visibility="Collapsed" Margin="0,0,9,0" IsHitTestVisible="False" Focusable="False">
+                                <!-- Compact composition. Keep the star, side pines and snow inside the 48 x 44 footprint. -->
+                                <Canvas Width="48" Height="44">
+                                    <Path Fill="{DynamicResource Muted}" Opacity=".24"
+                                          Data="M2 32L6 25H4L9 16L14 25H12L16 32Z M33 32L37 26H35L39 19L44 26H42L46 32Z"/>
+                                    <Path Fill="{DynamicResource Blue}" Opacity=".16"
+                                          Data="M1 34Q8 30 21 34Q34 38 47 32Q43 41 24 42Q8 42 1 34Z"/>
+                                    <Path Stroke="{DynamicResource Muted}" StrokeThickness=".85" Opacity=".72"
+                                          Data="M1 34Q8 30 21 34T47 32 M6 38Q21 39 30 36T45 34"/>
+                                    <Path Fill="{DynamicResource Blue}" Opacity=".27"
+                                          Data="M24 7L17 17H20L14 25H17L10 35Q24 38 38 35L31 25H34L28 17H31Z"/>
+                                    <Path Stroke="{DynamicResource Blue}" StrokeThickness=".95" StrokeLineJoin="Round"
+                                          Data="M24 7L17 17Q24 18.5 31 17Z M20 17L14 25Q24 27 34 25L28 17 M17 25L10 35Q24 38 38 35L31 25"/>
+                                    <Path Fill="#F5C47F" Data="M24 1L25.4 4L29 4.5L26.3 7L27 10.4L24 8.7L21 10.4L21.7 7L19 4.5L22.6 4Z"/>
+                                    <Path Stroke="#F3BE75" StrokeThickness="2.15" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          Data="M24 14h.1 M20 22h.1 M27 21h.1 M17 32h.1 M24 29h.1 M31 33h.1"/>
+                                    <Path Fill="{DynamicResource Blue}" Opacity=".84"
+                                          Data="M38 5Q38 8 41 9Q38 10 38 13Q37 10 34 9Q37 8 38 5Z M9 7L10 9L12 10L10 11L9 13L8 11L6 10L8 9Z"/>
+                                    <Path Stroke="{DynamicResource Muted}" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          Data="M3 19h.1 M14 16h.1 M15 5h.1 M33 15h.1 M44 16h.1"/>
+                                </Canvas>
+                            </Viewbox>
+                            <Button DockPanel.Dock="Right" Name="Refresh" Background="Transparent" Width="40" MinHeight="40" Margin="8,0,0,0" Padding="0" AutomationProperties.Name="{DynamicResource LMain8}" ToolTip="{DynamicResource LMain8}">
+                                <Path Data="M17 8A8 8 0 1 0 17 13M17 3V8H12" Stroke="{DynamicResource Muted}" StrokeLineJoin="Round" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                            </Button>
+                            <Button DockPanel.Dock="Right" Name="Diagnose" Visibility="Collapsed" Content="{DynamicResource LMain9}"
+                                    FontSize="15" MinHeight="38" Height="38" Padding="10,0" Margin="8,0,0,0"
+                                    ToolTip="{DynamicResource LMain10}"/>
+                            <TextBlock Name="Message" Style="{StaticResource Hint}" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+                        </DockPanel>
+                        </Grid>
+                    </Grid>
+                </Grid>
+                <Grid Name="Profile" MaxWidth="700" Margin="23,15,23,20" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Name="ProfileHeading" Text="{DynamicResource LMain1}" Style="{StaticResource Heading}"/>
+                        <Control Name="ProfileSnow" Style="{StaticResource WinterAccent}"/>
+                    </StackPanel>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <StackPanel Name="ProfileCaption" VerticalAlignment="Center" Margin="1,0,13,0">
+                            <TextBlock Name="ProfileTitle" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="58"/>
+                            <TextBlock Name="ProfileHint" Style="{StaticResource Hint}" Margin="0,8,0,0"/>
+                        </StackPanel>
+                        <Image Name="SmallWorld" Opacity=".85" Grid.Column="1" MaxWidth="228" MaxHeight="228" Margin="0,5" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality">
+                            <Image.OpacityMask>
+                                <RadialGradientBrush>
+                                    <GradientStop Color="Black" Offset=".86"/>
+                                    <GradientStop Color="Transparent" Offset="1"/>
+                                </RadialGradientBrush>
+                            </Image.OpacityMask>
+                        </Image>
+                    </Grid>
+                    <Border Grid.Row="2" Style="{StaticResource Card}" Padding="18,10" Name="Details">
+                        <StackPanel>
+                            <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="0,9">
+                                <DockPanel MinHeight="28">
+                                    <TextBlock Text="{DynamicResource LMain11}" Foreground="{DynamicResource Muted}" Width="106" VerticalAlignment="Center"/>
+                                    <TextBlock Name="HostInfo" VerticalAlignment="Center" TextAlignment="Right" TextWrapping="Wrap" MaxHeight="45" TextTrimming="CharacterEllipsis"/>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="0,9">
+                                <DockPanel MinHeight="28">
+                                    <TextBlock Text="DNS" Foreground="{DynamicResource Muted}" Width="106" VerticalAlignment="Center"/>
+                                    <TextBlock Name="DnsInfo" VerticalAlignment="Center" TextAlignment="Right" TextWrapping="Wrap" MaxHeight="45" TextTrimming="CharacterEllipsis"/>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,0" Padding="0,9">
+                                <DockPanel MinHeight="28">
+                                    <TextBlock Text="{DynamicResource LMain12}" Foreground="{DynamicResource Muted}" Width="106" VerticalAlignment="Center"/>
+                                    <TextBlock Name="RoutesInfo" VerticalAlignment="Center" TextAlignment="Right" TextWrapping="Wrap" MaxHeight="45" TextTrimming="CharacterEllipsis"/>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                    <Grid Grid.Row="3" Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1.15*"/></Grid.ColumnDefinitions>
+                        <Button Name="Choose" Margin="0,0,6,0" Content="{DynamicResource LMain13}"/>
+                        <Button Grid.Column="1" Name="ProfileEdit" Margin="6,0,0,0" Background="{DynamicResource Blue}" Foreground="{DynamicResource Contrast}"/>
+                    </Grid>
+                </Grid>
+                <Grid Name="Edit" MaxWidth="825" Margin="23,15,23,20" Visibility="Collapsed">
+                    <Grid Name="Library">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Name="LibraryHeading" Text="{DynamicResource LMain2}" Style="{StaticResource Heading}"/>
+                            <Control Name="LibrarySnow" Style="{StaticResource WinterAccent}"/>
+                        </StackPanel>
+                        <Border Grid.Row="1" Margin="0,20,0,16" Style="{StaticResource Card}" Padding="10">
+                            <Grid>
+                                <TextBlock Name="NoDraft" Text="{DynamicResource LMain14}" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+                                <ScrollViewer Name="LibraryScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                    <StackPanel Name="List"/>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1.15*"/></Grid.ColumnDefinitions>
+                            <Button Name="Create" Content="{DynamicResource LMain15}" Margin="0,0,6,0"/>
+                            <Button Name="ImportEdit" Grid.Column="1" Content="{DynamicResource LMain6}" Margin="6,0,0,0" Background="{DynamicResource Blue}" Foreground="{DynamicResource Contrast}"/>
+                        </Grid>
+                    </Grid>
+                    <Grid Name="Draft" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,13">
+                            <TextBlock Name="EditTitle" Text="{DynamicResource LMain16}" Style="{StaticResource Heading}"/>
+                            <Control Name="DraftSnow" Style="{StaticResource WinterAccent}"/>
+                        </StackPanel>
+                        <DockPanel Grid.Row="1">
+                            <Button DockPanel.Dock="Right" Name="Remove" Content="{DynamicResource LMain17}" Padding="11,0" Margin="6,0,0,0" MinHeight="38" Foreground="{DynamicResource Danger}" Background="Transparent"/>
+                            <TextBox Name="Label" MaxLength="40" AutomationProperties.Name="{DynamicResource LMain18}" ToolTip="{DynamicResource LMain18}"/>
+                        </DockPanel>
+                        <DockPanel Grid.Row="2" Margin="0,4">
+                            <StackPanel DockPanel.Dock="Right" Name="NetworkFields" Orientation="Horizontal">
+                                <Button Name="Keepalive" MinHeight="30" Padding="9,0" FontSize="14" Content="{DynamicResource LMain19}"
+                                        ToolTip="{DynamicResource LMain20}"/>
+                                <Button Name="EditDns" MinHeight="30" Padding="10,0" Margin="6,0" FontSize="14" Content="DNS"
+                                        ToolTip="{DynamicResource LMain21}"/>
+                                <Button Name="SmallMtu" MinHeight="30" Padding="10,0" FontSize="14" Content="MTU 1280"
+                                        ToolTip="{DynamicResource LMain22}"/>
+                            </StackPanel>
+                            <TextBlock Name="Guide" Style="{StaticResource Hint}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <DockPanel Grid.Row="3">
+                            <StackPanel Name="Keys" DockPanel.Dock="Right" Margin="13,0,0,0" Width="175" Visibility="Collapsed">
+                                <TextBlock Text="PrivateKey" FontSize="15" Margin="0,0,0,3"/>
+                                <PasswordBox Name="KeyClient" AutomationProperties.Name="PrivateKey"/>
+                                <TextBlock Text="PublicKey" FontSize="15" Margin="0,6,0,3"/>
+                                <PasswordBox Name="KeyHost" AutomationProperties.Name="PublicKey"/>
+                                <TextBlock Text="{DynamicResource LMain23}" FontSize="15" Margin="0,6,0,3"/>
+                                <PasswordBox Name="KeyPair" AutomationProperties.Name="PresharedKey"/>
+                            </StackPanel>
+                            <TextBox Name="Editor" IsUndoEnabled="False" TextWrapping="Wrap" AcceptsReturn="True" MaxLength="65536" FontFamily="Consolas"
+                                     AutomationProperties.Name="{DynamicResource LMain24}" Background="{DynamicResource Panel}"/>
+                        </DockPanel>
+                        <TextBlock Grid.Row="4" Name="Feedback" Style="{StaticResource Hint}" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite"/>
+                        <Grid Grid.Row="5" Margin="0,11,0,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="1.5*"/></Grid.ColumnDefinitions>
+                            <Button Name="Discard" Content="{DynamicResource LMain25}" Background="Transparent"/>
+                            <Button Name="Check" Grid.Column="1" Content="{DynamicResource LMain26}" Margin="8,0,6,0"/>
+                            <Button Name="Save" Grid.Column="2" Content="{DynamicResource LMain27}" Background="{DynamicResource Blue}" Foreground="{DynamicResource Contrast}" Margin="6,0,0,0"/>
+                        </Grid>
+                    </Grid>
+                </Grid>
+                <Grid Name="Settings" MaxWidth="700" Margin="20,15,20,15" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Margin="3,0,145,0">
+                        <ToggleButton Name="WinterSwitch" DockPanel.Dock="Right" Cursor="Hand" Focusable="True" Height="34"
+                                      ToolTip="{DynamicResource LMain28}" AutomationProperties.Name="{DynamicResource LMain29}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border Name="SwitchFrame" Background="Transparent" CornerRadius="8" Padding="6,0">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Path Stroke="{DynamicResource Blue}" StrokeThickness="1.5" StrokeLineJoin="Round" VerticalAlignment="Center"
+                                                  Data="{StaticResource SnowCrystal}"/>
+                                            <TextBlock Text="{DynamicResource LMain30}" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" Margin="8,0,11,0"/>
+                                            <Border Name="Rail" Width="40" Height="22" CornerRadius="12" Background="{DynamicResource Muted}">
+                                                <Ellipse Name="Thumb" Height="16" Width="16" Margin="3" Fill="{DynamicResource Panel}" HorizontalAlignment="Left"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="Rail" Property="Background" Value="{DynamicResource Blue}"/>
+                                            <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+                                            <Setter TargetName="Thumb" Property="Fill" Value="{DynamicResource Contrast}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="SwitchFrame" Property="Background" Value="{DynamicResource Tint}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <TextBlock Name="ThemeHeading" Text="{DynamicResource LMain31}" Style="{StaticResource Heading}" VerticalAlignment="Center"/>
+                        <TextBlock Name="ThemeNote" Style="{StaticResource Hint}" Margin="15,4,0,0" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <UniformGrid Grid.Row="1" Name="ThemeChoices" Columns="5" Rows="1" Height="78" Margin="-3,6,-3,8">
+                        <Button Name="Dark" Style="{StaticResource SkinTile}"/>
+                        <Button Name="Ocean" Style="{StaticResource SkinTile}"/>
+                        <Button Name="Iris" Style="{StaticResource SkinTile}"/>
+                        <Button Name="Light" Style="{StaticResource SkinTile}"/>
+                        <Button Name="Ice" Style="{StaticResource SkinTile}"/>
+                    </UniformGrid>
+                    <DockPanel Grid.Row="2" Margin="2,0,2,9">
+                        <Button Name="Updates" DockPanel.Dock="Right" FontSize="14" MinHeight="32" Padding="12,3" Content="{DynamicResource LCheckUpdates}"/>
+                        <TextBlock Name="LanguageHeading" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center" Text="{DynamicResource LLanguage}"/>
+                        <StackPanel Orientation="Horizontal" Margin="15,0,0,0">
+                            <Button Name="Russian" MinHeight="32" FontSize="14" Padding="12,3" Content="Русский"/>
+                            <Button Name="English" MinHeight="32" FontSize="14" Padding="12,3" Content="English" Margin="5,0,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Grid.Row="3" Style="{StaticResource Card}" Name="About" Padding="15,10">
+                        <StackPanel VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Text="{DynamicResource LMain32}" FontWeight="SemiBold" FontSize="19"/>
+                                <Control Name="SettingsSnow" Style="{StaticResource WinterAccent}"/>
+                            </StackPanel>
+                            <DockPanel Margin="0,0,0,5">
+                                <TextBlock Text="1." Foreground="{DynamicResource Blue}" Width="25" FontWeight="SemiBold"/>
+                                <TextBlock Name="Step1" Style="{StaticResource Step}" Text="{DynamicResource LMain33}"/>
+                            </DockPanel>
+                            <DockPanel Margin="0,0,0,5">
+                                <TextBlock Text="2." Foreground="{DynamicResource Blue}" Width="25" FontWeight="SemiBold"/>
+                                <TextBlock Name="Step2" Style="{StaticResource Step}" Text="{DynamicResource LMain34}"/>
+                            </DockPanel>
+                            <DockPanel Margin="0,0,0,5">
+                                <TextBlock Text="3." Foreground="{DynamicResource Blue}" Width="25" FontWeight="SemiBold"/>
+                                <TextBlock Name="Step3" Style="{StaticResource Step}" Text="{DynamicResource LMain35}"/>
+                            </DockPanel>
+                            <DockPanel Margin="0,0,0,5">
+                                <TextBlock Text="4." Foreground="{DynamicResource Blue}" Width="25" FontWeight="SemiBold"/>
+                                <TextBlock Name="Step4" Style="{StaticResource Step}" Text="{DynamicResource LMain36}"/>
+                            </DockPanel>
+                            <TextBlock Name="Privacy" Style="{StaticResource Hint}" Margin="0,4,0,0" Text="{DynamicResource LMain37}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+            <StackPanel Grid.Column="1" Name="TitleBar" Orientation="Horizontal" Height="38" VerticalAlignment="Top" HorizontalAlignment="Right">
+                <Button Name="Minimize" ToolTip="{DynamicResource LMain38}" AutomationProperties.Name="{DynamicResource LMain38}" Style="{StaticResource ChromeButton}">
+                    <Path Data="M0 5H11" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                </Button>
+                <Button Name="Maximize" ToolTip="{DynamicResource LMain39}" AutomationProperties.Name="{DynamicResource LMain40}" Style="{StaticResource ChromeButton}">
+                    <Path Name="MaxIcon" Data="M0 0H10V10H0Z" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                </Button>
+                <Button Name="Exit" Tag="Close" ToolTip="{DynamicResource LMain41}" AutomationProperties.Name="{DynamicResource LMain41}" Style="{StaticResource ChromeButton}">
+                    <Path Data="M0 0L10 10M0 10L10 0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.25"/>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
