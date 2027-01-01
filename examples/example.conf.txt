@@ -1,0 +1,10 @@
+# Documentation only. Not a working profile. All keys below are invalid placeholders.
+[Interface]
+PrivateKey = NOT_A_KEY
+Address = 192.0.2.2/32, 2001:db8::2/128
+DNS = 192.0.2.1
+
+[Peer]
+PublicKey = NOT_A_PUBLIC_KEY
+Endpoint = gateway.invalid:51820
+AllowedIPs = 0.0.0.0/0, ::/0
