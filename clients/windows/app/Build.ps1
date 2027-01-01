@@ -1,4 +1,4 @@
-param([switch]$Tests,[switch]$UnitTests,[switch]$Benchmark)
+param([switch]$Tests,[switch]$UnitTests,[switch]$Benchmark,[switch]$WebSetup)
 $ErrorActionPreference='Stop'
 $root = [IO.Path]::GetFullPath("$PSScriptRoot\..\..\..")
 $build = "$PSScriptRoot\obj"
@@ -22,6 +22,38 @@ $oldTemp = $env:TEMP
 $oldTmp = $env:TMP
 try {
     $env:TEMP=$env:TMP=$build
+    if ($WebSetup) {
+        if ($Tests -or $UnitTests -or $Benchmark) { throw 'Use -WebSetup separately. This mode includes offline installer tests.' }
+        # Wrap the existing client byte for byte. Never read or package anything beside it.
+        $client="$dist\Wavernix.exe"
+        $web="$build\WebSetup"
+        foreach ($path in $client,$web) {
+            if ([IO.File]::Exists($path) -or [IO.Directory]::Exists($path)) {
+                if ([IO.File]::GetAttributes($path) -band [IO.FileAttributes]::ReparsePoint) {throw 'Unexpected link'}
+            }
+        }
+        if ([Reflection.AssemblyName]::GetAssemblyName($client).Version -ne [version]'1.1.0.0' -or
+            [Diagnostics.FileVersionInfo]::GetVersionInfo($client).ProductName -ne 'Wavernix') {throw 'Build Wavernix 1.1.0 first'}
+        [void][IO.Directory]::CreateDirectory($web)
+        $env:TEMP=$env:TMP=$web
+        $name='Wavernix-1.1.0-WebSetup-x64.exe'
+        [IO.File]::WriteAllText("$web\digest.txt",(Get-FileHash -LiteralPath $client -Algorithm SHA256).Hash)
+        $webFlags=$flags | Where-Object { $_ -notmatch 'Main.xaml' }
+        $webSources=@("$PSScriptRoot\Lang.cs","$PSScriptRoot\Setup.cs","$PSScriptRoot\WebSetup.cs")
+        & $compiler @webFlags '/target:winexe' '/define:SETUP;WEB_SETUP' "/out:$web\$name" "/resource:$client,Payload" "/resource:$web\digest.txt,Digest" @webSources
+        if ($LASTEXITCODE) {throw 'Web setup compilation failed'}
+        & $compiler @webFlags '/target:exe' "/out:$web\WebSetupTests.exe" @webSources "$PSScriptRoot\WebSetupTests.cs"
+        if ($LASTEXITCODE) {throw 'Web setup test compilation failed'}
+        & "$web\WebSetupTests.exe" "$web\$name" $client
+        if ($LASTEXITCODE) {throw 'Offline web setup tests failed'}
+        $dest="$root\dist\$name"
+        if ([IO.File]::Exists($dest) -and ([IO.File]::GetAttributes($dest) -band [IO.FileAttributes]::ReparsePoint)) {
+            throw 'Unexpected installer link'
+        }
+        [IO.File]::Copy("$web\$name",$dest,$true)
+        Write-Output "Built $dest"
+        return
+    }
     $iconFlags=$flags | Where-Object { $_ -notmatch '^/(resource|win32icon|win32manifest):' }
     & $compiler @iconFlags '/target:exe' "/out:$build\IconBuilder.exe" "$PSScriptRoot\Lang.cs" "$PSScriptRoot\Artwork.cs" "$PSScriptRoot\Winter.cs" "$PSScriptRoot\Themes.cs" "$PSScriptRoot\IconBuilder.cs"
     if ($LASTEXITCODE) { throw 'Icon compilation failed.' }

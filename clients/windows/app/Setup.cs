@@ -18,7 +18,7 @@ namespace Wavernix {
         internal static string Hash(Stream stream) {
             using(var sha=SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","");
         }
-        static void Check(string path) {
+        internal static void Check(string path) {
             if((File.Exists(path) || Directory.Exists(path)) && (File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0)
                 throw new IOException();
         }
@@ -74,11 +74,20 @@ namespace Wavernix {
                 using(var identity=System.Security.Principal.WindowsIdentity.GetCurrent())
                     if(new System.Security.Principal.WindowsPrincipal(identity).IsInRole(
                         System.Security.Principal.WindowsBuiltInRole.Administrator)) throw new UnauthorizedAccessException();
-                if(MessageBox.Show(Lang.T("Confirm")+"\n\n"+root,Lang.T("Installer")+" 1.1.0",
+                string prompt=Lang.T("Confirm")+"\n\n"+root;
+#if WEB_SETUP
+                var plan=WebSetup.Detect();
+                prompt+=WebSetup.Explain(plan);
+#endif
+                if(MessageBox.Show(prompt,Lang.T("Installer")+" 1.1.0",
                         MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes) return 2;
                 using(var gate=new Mutex(false,@"Local\WhiteVPN.Window.v1")) {
                     try {if(!gate.WaitOne(4000)) throw new IOException();} catch(AbandonedMutexException) {}
                     try {
+#if WEB_SETUP
+                        int result=WebSetup.Ensure(plan);
+                        if(result!=0) return result;
+#endif
                         var app=Assembly.GetExecutingAssembly();
                         using(var payload=app.GetManifestResourceStream("Payload"))
                         using(var digest=new StreamReader(app.GetManifestResourceStream("Digest")))
